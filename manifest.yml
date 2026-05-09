@@ -1,0 +1,23 @@
+modules:
+  jira:projectPage:
+    - key: project-page-hello-world-project-page
+      resource: main
+      resolver:
+        function: resolver
+      title: Project Hub
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: static/hello-world/build
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/c7d9e633-1d97-4337-88f4-da50fa87b202
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
